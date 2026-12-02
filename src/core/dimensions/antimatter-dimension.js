@@ -48,7 +48,6 @@ export function antimatterDimensionCommonMultiplier() {
   multiplier = multiplier.times(Currency.realityMachines.value.powEffectOf(AlchemyResource.force));
 
   if (Pelle.isDoomed) multiplier = multiplier.dividedBy(10);
-    multiplier = multiplier.times(10);
 
   return multiplier;
 }
@@ -63,6 +62,9 @@ export function getDimensionFinalMultiplierUncached(tier) {
   }
 
   let multiplier = DC.D1;
+  multiplier = multiplier.times(10); // <-- Add this line
+
+  multiplier = applyNDMultipliers(multiplier, tier);
 
   multiplier = applyNDMultipliers(multiplier, tier);
   multiplier = applyNDPowers(multiplier, tier);
