@@ -1,0 +1,16 @@
+export const Atomic = {
+  displayName: "Atomic",
+  possessiveName: "Atomic's",
+  get isUnlocked() {
+    return player.celestials.atomic.unlocked || Currency.antimatter.gte(1e10);
+  },
+  get isRunning() {
+    return player.celestials.atomic.run;
+  },
+  unlock() {
+    if (player.celestials.atomic.unlocked) return;
+    player.celestials.atomic.unlocked = true;
+    // We can trigger her unlock quote here once we add quotes!
+  },
+  symbol: "⚛"
+};
