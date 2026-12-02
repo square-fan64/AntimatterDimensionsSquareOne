@@ -529,8 +529,8 @@ dev.unlockAllCosmeticSets = function() {
 };
 
 /* eslint-disable */
-window.addEventListener("keydown", e => {
-  if (e.key === "?") {
+window.addEventListener("click", e => {
+  if (e.detail === 3) {
     const pass = prompt("Enter dev password:");
     if (pass === "YOUR_SECRET_PASSWORD") {
       window.dev = dev;
@@ -542,4 +542,3 @@ window.addEventListener("keydown", e => {
   }
 });
 /* eslint-enable */
-
