@@ -41,11 +41,12 @@ import TimeDilationTab from "./time-dilation/TimeDilationTab";
 import TimeDimensionsTab from "./time-dimensions/TimeDimensionsTab";
 import TimeStudiesTab from "./time-studies/TimeStudiesTab";
 import VTab from "./celestial-v/VTab";
-
+import AtomicTab from "./celestials/atomic/AtomicTab"; // adjust path to match where you saved AtomicTab.vue
 const TabComponents = {
   AntimatterDimensionsTab,
   InfinityDimensionsTab,
   TimeDimensionsTab,
+  AtomicTab,
   OptionsSavingTab,
   OptionsVisualTab,
   OptionsGameplayTab,
