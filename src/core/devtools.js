@@ -526,15 +526,15 @@ dev.forceCloudSave = async function() {
 // TODO Figure out if we want to remove this before release
 dev.unlockAllCosmeticSets = function() {
   player.reality.glyphs.cosmetics.unlockedFromNG = Object.keys(GameDatabase.reality.glyphCosmeticSets);
-};window.addEventListener("keydown", e => {
-  if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "d") {
+window.addEventListener("keydown", e => {
+  if (e.altKey && e.key.toLowerCase() === "q") {
+    e.preventDefault();
     const pass = prompt("Enter dev password:");
-    if (pass === "your-secret-password") {
+    if (pass === "CHANGE_THIS_PASSWORD") {
       window.dev = dev;
       const cmd = prompt("Dev unlocked! Enter command (e.g., giveAllAchievements):");
       if (cmd && typeof dev[cmd] === "function") dev[cmd]();
     }
   }
 });
-
 
