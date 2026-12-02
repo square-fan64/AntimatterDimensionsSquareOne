@@ -1083,9 +1083,7 @@ export function guardFromNaNValues(obj) {
           }
           value = newValue;
         }
-        atomic: {
-  isUnlocked: false,
-},
+  
 
       });
     }
