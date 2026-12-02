@@ -475,7 +475,17 @@ export const tabs = [
         condition: () => Pelle.isUnlocked,
         id: 7,
         hidable: true,
-      }
+      },
+      {
+        key: "atomic",
+        name: "Atomic",
+        symbol: "⚛",
+        component: "AtomicTab",
+        condition: () => Atomic.isUnlocked,
+        id: 8,
+        hidable: true,
+},
+
     ]
   },
   {
