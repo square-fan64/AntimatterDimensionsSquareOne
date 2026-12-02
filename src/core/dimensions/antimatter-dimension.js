@@ -48,6 +48,7 @@ export function antimatterDimensionCommonMultiplier() {
   multiplier = multiplier.times(Currency.realityMachines.value.powEffectOf(AlchemyResource.force));
 
   if (Pelle.isDoomed) multiplier = multiplier.dividedBy(10);
+    multiplier = multiplier.times(10);
 
   return multiplier;
 }
