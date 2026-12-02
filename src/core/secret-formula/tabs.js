@@ -43,7 +43,7 @@ export const tabs = [
         symbol: "⚛",
         component: "AtomicTab",
         condition: () => Atomic.isUnlocked,
-        id: 1,
+        id: 3,
         hidable: true,
 },
     ]
