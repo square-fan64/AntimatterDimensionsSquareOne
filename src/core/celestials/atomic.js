@@ -13,3 +13,8 @@ export const Atomic = {
   },
   symbol: "⚛"
 };
+export const Atomic = {
+  // ... your existing Atomic methods and getters
+};
+
+window.Atomic = Atomic;
