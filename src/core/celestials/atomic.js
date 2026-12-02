@@ -1,8 +1,9 @@
 export const Atomic = {
   displayName: "Atomic",
   possessiveName: "Atomic's",
-  get isUnlocked(), {,
-    return player.celestials.atomic.unlocked || Currency.antimatter.gte(1e10);
+  get isUnlocked() {
+    return player.celestials.atomic.unlocked || player.records.totalAntimatter.gte(DC.E10);
+  },
     get isUnlocked(), {
   return player.records.totalAntimatter.gte(DC.E10);
 },
