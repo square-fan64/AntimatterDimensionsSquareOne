@@ -1115,8 +1115,5 @@ function animateTweens(time) {
 }
 
 animateTweens();
-if (!player.atomic.isUnlocked && Currency.antimatter.gte(DC.E10)) {
-  player.atomic.isUnlocked = true;
-  GameUI.notify.info("Atomic has been unlocked!");
-}
+
 
