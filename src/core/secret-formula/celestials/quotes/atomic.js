@@ -16,7 +16,7 @@ export const atomicQuotes = {
   completeReality: {
     id: 2,
     lines: [
-      "Remarkable results. The data is off the charts."
+      "Remarkable results. The data is off the charts.",
       "You're now classified as my partner. You'll meet the others later... Thanks for helping my experiment though!"
     ]
   }
