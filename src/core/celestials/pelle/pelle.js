@@ -354,7 +354,7 @@ export const Pelle = {
     return zalgo(str, Math.floor(stage ** 2 * 7));
   },
 
-  endTabNames: "End Is Nigh Destruction Is Imminent Help Us Good Bye Forever".split(" "),
+  endTabNames: "It Is Time To Prestige For Another Layer Are You Ready".split(" "),
 
   quotes: Quotes.pelle,
 };
