@@ -13,3 +13,6 @@ export const Atomic = {
   },
   symbol: "⚛"
 };
+get isUnlocked() {
+  return player.records.totalAntimatter.gte(DC.E10);
+}
