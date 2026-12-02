@@ -413,13 +413,22 @@ export const tabs = [
         component: "CelestialNavigationTab",
         id: 0,
         hidable: true,
-      },
+      },    
+      {
+        key: "atomic",
+        name: "Atomic",
+        symbol: "⚛",
+        component: "AtomicTab",
+        condition: () => Atomic.isUnlocked,
+        id: 1,
+        hidable: true,
+},
       {
         key: "teresa",
         name: "Teresa",
         symbol: "Ϟ",
         component: "TeresaTab",
-        id: 1,
+        id: 2,
         hidable: true,
       },
       {
@@ -428,7 +437,7 @@ export const tabs = [
         symbol: "Ϙ",
         component: "EffarigTab",
         condition: () => TeresaUnlocks.effarig.isUnlocked,
-        id: 2,
+        id: 3,
         hidable: true,
       },
       {
@@ -437,7 +446,7 @@ export const tabs = [
         symbol: "<div class='o-tab-btn--cel3'>\uf0c1</div>",
         component: "EnslavedTab",
         condition: () => EffarigUnlock.eternity.isUnlocked,
-        id: 3,
+        id: 4,
         hidable: true,
       },
       {
@@ -446,7 +455,7 @@ export const tabs = [
         symbol: "⌬",
         component: "VTab",
         condition: () => Achievement(151).isUnlocked,
-        id: 4,
+        id: 5,
         hidable: true,
       },
       {
@@ -455,7 +464,7 @@ export const tabs = [
         symbol: "<i class='fas fa-sun'></i>",
         component: "RaTab",
         condition: () => VUnlocks.raUnlock.isUnlocked,
-        id: 5,
+        id: 6,
         hidable: true,
       },
       {
@@ -464,7 +473,7 @@ export const tabs = [
         symbol: "ᛝ",
         component: "LaitelaTab",
         condition: () => Laitela.isUnlocked,
-        id: 6,
+        id: 7,
         hidable: true,
       },
       {
@@ -473,18 +482,10 @@ export const tabs = [
         symbol: "♅",
         component: "PelleTab",
         condition: () => Pelle.isUnlocked,
-        id: 7,
-        hidable: true,
-      },
-      {
-        key: "atomic",
-        name: "Atomic",
-        symbol: "⚛",
-        component: "AtomicTab",
-        condition: () => Atomic.isUnlocked,
         id: 8,
         hidable: true,
-},
+      },
+  
 
     ]
   },
