@@ -338,6 +338,7 @@ export const Pelle = {
   // Also adds more zalgo the bigger the stage
   transitionText(from, to, stage = 0) {
     const len = Math.round((from.length * (1 - stage) + to.length * stage) * 1e8) / 1e8;
+    stage = Number.isNaN(stage) ? 0 : stage;
     const toInterval = len * (1 - stage);
     let req = toInterval;
     let str = "";
