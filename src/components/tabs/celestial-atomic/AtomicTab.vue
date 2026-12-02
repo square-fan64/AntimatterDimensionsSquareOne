@@ -5,15 +5,12 @@ export default {
   name: "AtomicTab",
   components: {
     CelestialQuoteHistory
-  },  data() {
+  },
+  data() {
     return {
       normalCompletions: 0,
       infinityCompletions: 0,
       eternityCompletions: 0,
-      // ... keep any existing properties that were already inside return { }
-    };
-  },
-
       isRunning: false,
       atoms: new Decimal(0)
     };
@@ -30,9 +27,9 @@ export default {
   methods: {
     update() {
       this.isRunning = Atomic.isRunning;
-this.normalCompletions = NormalChallenges.all.countWhere(c => c.isCompleted);
-this.infinityCompletions = InfinityChallenges.all.countWhere(c => c.isCompleted);
-this.eternityCompletions = EternityChallenges.completions;
+      this.normalCompletions = NormalChallenges.all.countWhere(c => c.isCompleted);
+      this.infinityCompletions = InfinityChallenges.all.countWhere(c => c.isCompleted);
+      this.eternityCompletions = EternityChallenges.completions;
     },
     startRun() {
       if (this.isRunning) {
@@ -58,12 +55,11 @@ this.eternityCompletions = EternityChallenges.completions;
         </button>
       </div>
       <div>
-<div>
-  Challenges Completed:
-  Normal {{ formatInt(normalCompletions) }} / 12 |
-  Infinity {{ formatInt(infinityCompletions) }} / 8 |
-  Eternity {{ formatInt(eternityCompletions) }} / 60
-</div>
+        <div>
+          Challenges Completed: Normal {{ formatInt(normalCompletions) }} / 12 |
+          Infinity {{ formatInt(infinityCompletions) }} / 8 |
+          Eternity {{ formatInt(eternityCompletions) }} / 60
+        </div>
       </div>
     </div>
   </div>
