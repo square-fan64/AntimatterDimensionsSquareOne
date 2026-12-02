@@ -35,7 +35,7 @@ export * from "./celestials/pelle/rifts";
 export * from "./celestials/pelle/galaxy-generator";
 export * from "./celestials/pelle/game-end";
 export * from "./celestials/celestials";
-
+export * from "./celestials/atomic";
 export * from "./automator";
 
 export * from "./player-progress";
