@@ -10,7 +10,6 @@ export const Atomic = {
   unlock() {
     if (player.celestials.atomic.unlocked) return;
     player.celestials.atomic.unlocked = true;
-    // We can trigger her unlock quote here once we add quotes!
   },
   symbol: "⚛"
 };
