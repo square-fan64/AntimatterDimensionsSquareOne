@@ -8,6 +8,22 @@ export const changelog = [
    *  @property {function: @return String} info  Text body of information for the entry.
    * }
    */
+   {
+    date: [2026, 12, 2],
+    name: "The Atomic Update",
+    info: `
+  Introducing <b>Atomic, the Celestial of Science</b>, to Antimatter Dimensions: Square One!
+  <br>
+  <br>
+  <b>Added things:</b><br>
+  <ul>
+  <li>Added Atomic, the Celestial of Science</li>
+  <li>Added Atomic's Reality and unlock quotes. SPOILER ALERT! It's THE challenges that are her reality(s)</li>
+  <li>Added the Atomic subtab under Celestials</li>
+  </ul>
+  <br>
+    `
+  },
   {
     date: [2026, 7, 17],
     name: "Celebrate iOS Version Release",
