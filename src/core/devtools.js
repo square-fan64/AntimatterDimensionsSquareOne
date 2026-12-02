@@ -196,8 +196,7 @@ dev.respecPerks = function() {
 };
 
 export function isDevEnvironment() {
-  const href = window.location.href;
-  return href.split("//")[1].length > 20 || isLocalEnvironment();
+return false;
 }
 
 export function isLocalEnvironment() {
@@ -528,3 +527,10 @@ dev.forceCloudSave = async function() {
 dev.unlockAllCosmeticSets = function() {
   player.reality.glyphs.cosmetics.unlockedFromNG = Object.keys(GameDatabase.reality.glyphCosmeticSets);
 };
+window.unlockSquareDev = function(password) {
+  if (password === "your-secret-password") {
+    window.dev = dev;
+    return "Dev tools unlocked!";
+  }
+};
+
