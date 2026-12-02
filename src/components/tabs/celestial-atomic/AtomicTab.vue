@@ -7,6 +7,10 @@ export default {
     CelestialQuoteHistory
   },
   data() {
+    normalCompletions: 0,
+infinityCompletions: 0,
+eternityCompletions: 0
+
     return {
       isRunning: false,
       atoms: new Decimal(0)
@@ -24,7 +28,9 @@ export default {
   methods: {
     update() {
       this.isRunning = Atomic.isRunning;
-      this.atoms.copyFrom(Currency.atoms.value);
+this.normalCompletions = NormalChallenges.all.countWhere(c => c.isCompleted);
+this.infinityCompletions = InfinityChallenges.all.countWhere(c => c.isCompleted);
+this.eternityCompletions = EternityChallenges.completions;
     },
     startRun() {
       if (this.isRunning) {
@@ -50,7 +56,12 @@ export default {
         </button>
       </div>
       <div>
-        You have {{ format(atoms, 2) }} Atoms.
+<div>
+  Challenges Completed:
+  Normal {{ formatInt(normalCompletions) }} / 12 |
+  Infinity {{ formatInt(infinityCompletions) }} / 8 |
+  Eternity {{ formatInt(eternityCompletions) }} / 60
+</div>
       </div>
     </div>
   </div>
