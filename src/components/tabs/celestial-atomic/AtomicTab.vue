@@ -5,13 +5,15 @@ export default {
   name: "AtomicTab",
   components: {
     CelestialQuoteHistory
-  },
-  data() {
-    normalCompletions: 0,
-infinityCompletions: 0,
-eternityCompletions: 0
-
+  },  data() {
     return {
+      normalCompletions: 0,
+      infinityCompletions: 0,
+      eternityCompletions: 0,
+      // ... keep any existing properties that were already inside return { }
+    };
+  },
+
       isRunning: false,
       atoms: new Decimal(0)
     };
