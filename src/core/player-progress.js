@@ -69,3 +69,7 @@ export class PlayerProgress {
     return InfinityChallenges.all.some(c => c.isCompleted);
   }
 }
+static get atomicUnlocked() {
+  return player.atomic.isUnlocked;
+}
+
