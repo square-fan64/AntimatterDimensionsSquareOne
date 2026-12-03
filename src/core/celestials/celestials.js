@@ -25,6 +25,7 @@ export const Celestials = {
     },
     description() {
       return `Also known as Atomic's Lab, it's Normal, Infinity, and Eternity Challenges!`;
+    },
     }
   }
 ];
