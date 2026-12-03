@@ -762,7 +762,6 @@ window.player = {
       // completedBits: 0,
       // challengeRecords: Array.repeat(Number.MAX_VALUE, 12),
     }
-
   },
   isGameEnd: false,
   tabNotifications: new Set(),
