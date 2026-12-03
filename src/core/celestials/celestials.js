@@ -114,5 +114,11 @@ GameDatabase.celestials.descriptions = [
       Doing this ${formatInt(8)} times will also give a ${formatX(8)} to Dark Energy gain.`;
     }
   },
-
+      showBought: false,
+    },
+    atomic: {
+      quoteBits: 0,
+      run: false // Her reality is ALL of the challenges from the challenges TAB.
+    }
+  },
 ];
