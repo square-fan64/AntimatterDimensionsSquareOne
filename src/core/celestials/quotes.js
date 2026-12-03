@@ -77,5 +77,5 @@ class QuoteLine {
       ? line
            this._line = typeof line === "string"
        ? line
--      : () => line.text.replaceAll(replacement*
-+      : () => line.text.replaceAll(replacementMatch, (_, i) => wordShift.wordCycle(line[i]));
+      : () => line.text.replaceAll(replacement*
+      : () => line.text.replaceAll(replacementMatch, (_, i) => wordShift.wordCycle(line[i]));
