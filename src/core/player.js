@@ -761,11 +761,12 @@ window.player = {
   },
     
     },      
-  showBought: false,
-    },
+{,
     atomic: {
       quoteBits: 0,
       run: false
+    },
+  showBought: false,
     }
   },
   isGameEnd: false,
