@@ -348,13 +348,15 @@ export const GameStorage = {
       if (backupInfo.type !== BACKUP_SLOT_TYPE.OFFLINE) continue;
       if (offlineTimeSec >= backupInfo.interval) {
         this.saveToBackup(backupInfo.id, backupInfo.type);
-      }
-    }
+      }    }
   },
-player.backupTimer += diff;
-for (const backupInfo of AutoBackupSlots) {
-if (backupInfo.type !== BACKUP_SLOT_TYPE.ONLINE) continue;
-const lastBackup = this.lastBackupTimes[backupInfo.id]?.backupTimer ?? 0;
+
+  backupOnlineSlots(diff) {
+    player.backupTimer += diff;
+    for (const backupInfo of AutoBackupSlots) {
+      if (backupInfo.type !== BACKUP_SLOT_TYPE.ONLINE) continue;
+      const lastBackup = this.lastBackupTimes[backupInfo.id]?.backupTimer ?? 0;
+
 if (player.backupTimer - lastBackup >= backupInfo.interval) {
 this.saveToBackup(backupInfo.id, backupInfo.type);
 }
