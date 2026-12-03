@@ -108,7 +108,7 @@ export const GameStorage = {
       // eslint-disable-next-line no-console
       console.error("Save load failed, falling back to defaultStart:", e);
       this.currentSlot = 0;
-      this.loadPlayerObject(Player.defaultStart);
+      this.loadPlayerObject(deepmergeAll([{}, Player.defaultStart]));
       Achievements.checkForSync();
     }
   },
@@ -252,7 +252,7 @@ export const GameStorage = {
       player.celestials.atomic.unlockBits = Number.isFinite(parsedUnlockBits) ? parsedUnlockBits : 0;
     }
 
-    }
+    
 
     if (DEV) {
       devMigrations.patch(player);
