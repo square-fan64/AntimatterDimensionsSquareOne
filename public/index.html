@@ -46,15 +46,17 @@
 
   <script>
     // Catch startup errors on-screen when DevTools are blocked
-    window.addEventListener("error", function(e) {
-      var box = document.getElementById("loading");
-      if (box) {
-        box.style.color = "#ff5555";
-        box.style.fontFamily = "monospace";
-        box.style.padding = "20px";
-        box.style.whiteSpace = "pre-wrap";
-        box.innerText += "\n[Error] " + e.message + " (" + e.filename + ":" + e.lineno + ")";
-      }
+  window.addEventListener("error", function(e) {
+  var box = document.getElementById("loading");
+  if (box) {
+    box.style.color = "#ff5555";
+    box.style.fontFamily = "monospace";
+    box.style.padding = "20px";
+    box.style.whiteSpace = "pre-wrap";
+    var msg = e.message || ("Failed to load: " + (e.target && (e.target.src || e.target.href)));
+    box.innerText += "\n[Error] " + msg;
+  }
+}, true);
     });
     window.addEventListener("unhandledrejection", function(e) {
       var box = document.getElementById("loading");
