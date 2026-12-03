@@ -20,31 +20,7 @@
   <link rel="stylesheet" type="text/css" href="stylesheets/time-studies.css">
   <link rel="stylesheet" type="text/css" href="stylesheets/tooltips.css">
   <link rel="stylesheet" type="text/css" href="stylesheets/vis-network.css">
-  <script>
-  window.addEventListener("error", function (e) {
-    document.body.innerHTML = `<div style="position:fixed;inset:0;z-index:999999;background:#111;color:#ff6b6b;font-family:monospace;padding:24px;overflow:auto;">
-      <h2>Game Boot Crash</h2>
-      <p><b>Error:</b> ${e.message}</p>
-      <p><b>File:</b> ${e.filename} (Line ${e.lineno}:${e.colno})</p>
-      <pre>${e.error && e.error.stack ? e.error.stack : ""}</pre>
-    </div>`;
-  });
-  window.addEventListener("unhandledrejection", function (e) {
-    document.body.innerHTML = `<div style="position:fixed;inset:0;z-index:999999;background:#111;color:#ff6b6b;font-family:monospace;padding:24px;overflow:auto;">
-      <h2>Async Boot Crash</h2>
-      <pre>${e.reason && e.reason.stack ? e.reason.stack : e.reason}</pre>
-    </div>`;
-  });
-</script>
-<script>
-  window.onerror = function (msg, url, line, col, err) {
-    document.body.innerHTML = `<pre style="color:#ff5555;background:#111;padding:20px;position:fixed;inset:0;z-index:999999;overflow:auto;">CRASH:\n${msg}\n${url}:${line}:${col}\n${err ? err.stack : ""}</pre>`;
   };
-  window.onunhandledrejection = function (e) {
-    document.body.innerHTML = `<pre style="color:#ff5555;background:#111;padding:20px;position:fixed;inset:0;z-index:999999;overflow:auto;">ASYNC CRASH:\n${e.reason && e.reason.stack ? e.reason.stack : e.reason}</pre>`;
-  };
-</script>
-
 </head>
 
 <body>
