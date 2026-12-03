@@ -9,6 +9,8 @@ module.exports = {
   publicPath: process.env.NODE_ENV === "production"
     ? "/AntimatterDimensionsSquareOne/"
     : "/",
+module.exports = {
+  publicPath: !DEV ? "/AntimatterDimensionsSquareOne/" : "/",
   lintOnSave: false,
   outputDir: STEAM ? "../AppFiles" : "dist",
   configureWebpack: {
