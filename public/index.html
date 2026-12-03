@@ -36,6 +36,14 @@
     </div>`;
   });
 </script>
+<script>
+  window.onerror = function (msg, url, line, col, err) {
+    document.body.innerHTML = `<pre style="color:#ff5555;background:#111;padding:20px;position:fixed;inset:0;z-index:999999;overflow:auto;">CRASH:\n${msg}\n${url}:${line}:${col}\n${err ? err.stack : ""}</pre>`;
+  };
+  window.onunhandledrejection = function (e) {
+    document.body.innerHTML = `<pre style="color:#ff5555;background:#111;padding:20px;position:fixed;inset:0;z-index:999999;overflow:auto;">ASYNC CRASH:\n${e.reason && e.reason.stack ? e.reason.stack : e.reason}</pre>`;
+  };
+</script>
 
 </head>
 
