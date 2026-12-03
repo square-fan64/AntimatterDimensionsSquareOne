@@ -71,16 +71,16 @@ export const tabs = [
         id: 1,
         hidable: false,
       },
-      {
-        key: "gameplay",
-        name: "Gameplay",
-        symbol: "<i class='fas fa-wrench'></i>",
-        component: "OptionsGameplayTab",
-        id: 2,
-        hidable: false,
-      }
-    ]
-  },
+          {
+        key: "atomic",
+        name: "Atomic",
+        symbol: "⚛",
+        component: "AtomicTab",
+        condition: () => typeof Atomic !== "undefined" && Atomic.isUnlocked,
+        id: 3,
+        hidable: true,
+      },
+
   {
     key: "statistics",
     name: "Statistics",
