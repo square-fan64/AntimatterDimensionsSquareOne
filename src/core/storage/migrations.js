@@ -4,12 +4,22 @@ import { deepmergeAll } from "@/utility/deepmerge";
 // WARNING: Don't use state accessors and functions from global scope here, that's not safe in long-term
 // src/core/storage/migrations.js
 export const migrations = {
-  // ADD THIS BLOCK (Lines 3-6)
-  firstVersion(player) {},
+  firstVersion(player) {
+    player.version = 1;
+  },
+
+  patchPreInit(player) {
+    player.version = player.version || 1;
+  },
+
+  patchPlayer(player) {
+    return player;
+  },
 
   patches: {
-    // Keep your existing patches below this line...
+    // ... keep your existing patches here
   },
+}
 
   prePatch(player) {
     // Existing prePatch code...
