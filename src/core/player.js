@@ -760,12 +760,14 @@ window.player = {
     }
   },
     
+    },      
+  showBought: false,
     },
     atomic: {
       quoteBits: 0,
       run: false
     }
-   },
+  },
   isGameEnd: false,
   tabNotifications: new Set(),
   triggeredTabNotificationBits: 0,
