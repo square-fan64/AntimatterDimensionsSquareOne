@@ -392,9 +392,12 @@ export const tabs = [
         name: "Glyph Alchemy",
         symbol: "<i class='fas fa-vial'></i>",
         component: "AlchemyTab",
-
+      }
+    ]
+  },
   {
     key: "celestials",
+
     name: "Celestials",
     hideAt: 2.4,
     UIClass: "o-tab-btn--celestial",
