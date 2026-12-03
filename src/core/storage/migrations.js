@@ -22,7 +22,7 @@ export const migrations = {
 
   patchPlayer(player) {
     // Existing patchPlayer code...
-  }
+  },
   firstRealityMigration: 13,
   patches: {
     1: player => {
