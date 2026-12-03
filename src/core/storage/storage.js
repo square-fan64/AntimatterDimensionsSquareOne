@@ -277,13 +277,14 @@ Tabs.all.find(t => t.config.id === player.options.lastOpenTab)?.show(false);
     GameUI.update();
     EventHub.dispatch(GAME_EVENT.GAME_LOAD);
   },
-  create(player) {
+    create(player) {
     this.loadPlayerObject(player);
     this.save(true);
-    canSave() {
   },
-  return !this.ignoreSave && !GameEnd.creditsEverClosed && !player.celestials?.pelle?.doomed;
-},
+  canSave() {
+    return !this.ignoreSave && !GameEnd.creditsEverClosed && !player.celestials?.pelle?.doomed;
+  },
+
 
   save(silent = true, manual = false) {
     if (!this.canSave()) return;
