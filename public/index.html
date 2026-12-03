@@ -42,28 +42,6 @@
     <video preload muted id="realityanimbg" style="opacity: 0; display: none;">
       <source src="images/realityanimbg.webm" type="video/webm">
     </video>
-      <script>
-    setTimeout(() => {
-      if (!document.getElementById("ui")?.children.length) {
-        document.getElementById("loading").style.display = "none";
-        document.body.insertAdjacentHTML("beforeend", `
-          <div style="
-            position: fixed;
-            inset: 0;
-            z-index: 999999;
-            background: #111;
-            color: white;
-            padding: 40px;
-            font: 16px monospace;
-          ">
-            <h2>Game startup failed</h2>
-            <p>The game loaded but could not initialize its interface.</p>
-            <button onclick="location.reload(true)">Reload game</button>
-          </div>
-        `);
-      }
-    }, 3000);
-  </script>
   </div>
   <div id="performance-stats" class="c-performance-stats" style="display: none;"></div>
 </body>
