@@ -115,10 +115,4 @@ GameDatabase.celestials.descriptions = [
     }
   },
       showBought: false,
-    },
-    atomic: {
-      quoteBits: 0,
-      run: false // Her reality is ALL of the challenges from the challenges TAB.
-    }
-  },
-];
+  
