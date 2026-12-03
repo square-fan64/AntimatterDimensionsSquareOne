@@ -117,13 +117,6 @@ export const GameStorage = {
     if (root === undefined) {
       this.currentSlot = 0;
       this.loadPlayerObject(deepmergeAll([{}, Player.defaultStart]));
-      return;
-    }
-     // Lines 118–164
-  loadRoot(root) {
-    if (root === undefined) {
-      this.currentSlot = 0;
-      this.loadPlayerObject(deepmergeAll([{}, Player.defaultStart]));
       this.loadBackupTimes();
       return;
     }
