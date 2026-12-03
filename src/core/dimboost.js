@@ -79,7 +79,7 @@ export class DimBoost {
   static get canBeBought() {
     if (DimBoost.purchasedBoosts >= this.maxBoosts) return false;
     if (player.records.thisInfinity.maxAM.gt(Player.infinityGoal) &&
-       (!player.break || Player.isInAntimatterChallenge)) return false;
+      (!player.break || Player.isInAntimatterChallenge)) return false;
     return true;
   }
 
@@ -214,16 +214,20 @@ export function manualRequestDimensionBoost(bulk) {
   if (Currency.antimatter.gt(Player.infinityLimit) || !DimBoost.requirement.isSatisfied) return;
   if (!DimBoost.canBeBought) return;
   if (GameEnd.creditsEverClosed) return;
-  if (player.options.confirmations.dimensionBoost) {
+  if (player.options.confirmations.dimensionBoost !== false) {
     Modal.dimensionBoost.show({ bulk });
     return;
   }
   requestDimensionBoost(bulk);
 }
 
-export function requestDimensionBoost(bulk) {
+export function requestDimensionBoost(bulk, isConfirmed = false) {
   if (Currency.antimatter.gt(Player.infinityLimit) || !DimBoost.requirement.isSatisfied) return;
   if (!DimBoost.canBeBought) return;
+  if (!isConfirmed && player.options.confirmations.dimensionBoost !== false) {
+    Modal.dimensionBoost.show({ bulk });
+    return;
+  }
   Tutorial.turnOffEffect(TUTORIAL_STATE.DIMBOOST);
   if (BreakInfinityUpgrade.autobuyMaxDimboosts.isBought && bulk) maxBuyDimBoosts();
   else softReset(1);
@@ -256,8 +260,3 @@ function maxBuyDimBoosts() {
   let minBoosts = 2;
   while (maxBoosts !== minBoosts + 1) {
     const middle = Math.floor((maxBoosts + minBoosts) / 2);
-    if (DimBoost.bulkRequirement(middle).isSatisfied) minBoosts = middle;
-    else maxBoosts = middle;
-  }
-  softReset(minBoosts);
-}
