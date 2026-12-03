@@ -148,7 +148,7 @@ export const GameStorage = {
     GameUI.notify.info(`Game slot #${slot + 1} loaded`);
   },
 
-  import(importText) {
+  import(importText) {}
 
   loadSlot(slot) {
     this.saves[this.currentSlot] = player;
