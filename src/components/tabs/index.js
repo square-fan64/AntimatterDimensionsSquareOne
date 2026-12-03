@@ -1,6 +1,7 @@
 // Temporarily aggregate tab components here until GameUI is migrated to SFC
 import AlchemyTab from "./alchemy/AlchemyTab";
 import AntimatterDimensionsTab from "./antimatter-dimensions/AntimatterDimensionsTab";
+import AtomicTab from "./celestial-atomic/AtomicTab";
 import AutobuyersTab from "./autobuyers/AutobuyersTab";
 import AutomatorTab from "./automator/AutomatorTab";
 import BlackHoleTab from "./black-hole/BlackHoleTab";
@@ -41,7 +42,7 @@ import TimeDilationTab from "./time-dilation/TimeDilationTab";
 import TimeDimensionsTab from "./time-dimensions/TimeDimensionsTab";
 import TimeStudiesTab from "./time-studies/TimeStudiesTab";
 import VTab from "./celestial-v/VTab";
-import AtomicTab from "./celestial-atomic/AtomicTab"; // adjust path to match where you saved AtomicTab.vue
+
 const TabComponents = {
   AntimatterDimensionsTab,
   InfinityDimensionsTab,
