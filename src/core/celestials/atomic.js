@@ -15,3 +15,10 @@ export const Atomic = {
     return Boolean(player.celestials.atomic?.run);
   },
 };
+import { Quotes } from "./quotes";
+
+export const Atomic = {
+  // existing properties...
+  quotes: Quotes.atomic,
+  // existing properties...
+};
