@@ -37,7 +37,7 @@ export const tabs = [
         id: 2,
         hidable: true,
       },
-        {
+      {
         key: "atomic",
         name: "Atomic",
         symbol: "⚛",
@@ -46,7 +46,6 @@ export const tabs = [
         id: 3,
         hidable: true,
       },
-
     ]
   },
   {
@@ -72,16 +71,8 @@ export const tabs = [
         id: 1,
         hidable: false,
       },
-          {
-        key: "atomic",
-        name: "Atomic",
-        symbol: "⚛",
-        component: "AtomicTab",
-        condition: () => typeof Atomic !== "undefined" && Atomic.isUnlocked,
-        id: 3,
-        hidable: true,
-      },
-
+    ]
+  },
   {
     key: "statistics",
     name: "Statistics",
@@ -401,12 +392,7 @@ export const tabs = [
         name: "Glyph Alchemy",
         symbol: "<i class='fas fa-vial'></i>",
         component: "AlchemyTab",
-        condition: () => Ra.unlocks.unlockGlyphAlchemy.canBeApplied,
-        id: 5,
-        hidable: true,
-      },
-    ],
-  },
+
   {
     key: "celestials",
     name: "Celestials",
