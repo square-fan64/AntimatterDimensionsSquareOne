@@ -1,7 +1,28 @@
 import { deepmergeAll } from "@/utility/deepmerge";
 
 // WARNING: Don't use state accessors and functions from global scope here, that's not safe in long-term
+// src/core/storage/migrations.js
 export const migrations = {
+  // ADD THIS BLOCK (Lines 3-6)
+  firstVersion(player) {
+    // Initializes legacy/fresh saves if version is missing
+  },
+
+  patches: {
+    // Keep your existing patches below this line...
+  },
+
+  prePatch(player) {
+    // Existing prePatch code...
+  },
+
+  postPatch(player) {
+    // Existing postPatch code...
+  },
+
+  patchPlayer(player) {
+    // Existing patchPlayer code...
+  }
   firstRealityMigration: 13,
   patches: {
     1: player => {
