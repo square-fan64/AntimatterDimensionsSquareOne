@@ -135,7 +135,7 @@ export const GameStorage = {
     this.loadBackupTimes();
     this.backupOfflineSlots();
   },
-    loadSlot(slot) {
+  loadSlot(slot) {
     this.saves[this.currentSlot] = player;
     this.save(true);
     this.currentSlot = slot;
@@ -147,15 +147,7 @@ export const GameStorage = {
     Modal.hideAll();
     GameUI.notify.info(`Game slot #${slot + 1} loaded`);
   },
-
-  import(importText) {}
-
-  loadSlot(slot) {
-    this.saves[this.currentSlot] = player;
-    this.save(true);
-    this.currentSlot = slot;
-      import(importText) {
-    if (GameEnd.creditsEverClosed) return;
+  import(importText) {
     const newPlayer = GameSaveSerializer.deserialize(importText);
     if (this.checkPlayerObject(newPlayer) !== "") {
       Modal.message.show("Could not import the save (format unrecognized or invalid).");
