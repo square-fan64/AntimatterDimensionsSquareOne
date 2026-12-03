@@ -305,7 +305,7 @@ export const GameStorage = {
     }
   },
 
-  saveToBackup(id, type) {
+    saveToBackup(id, type) {
     if (!this.canSave()) return;
     const slot = this.currentSlot;
     localStorage.setItem(this.backupDataKey(slot, id), GameSaveSerializer.serialize(player));
@@ -318,6 +318,7 @@ export const GameStorage = {
       GameUI.notify.info("Reserve backup created");
     }
   },
+
 
   loadFromBackup(id) {
     const save = localStorage.getItem(this.backupDataKey(this.currentSlot, id));
@@ -358,7 +359,8 @@ export const GameStorage = {
       }
     }
   },
-const backupData = {
+  exportBackupsAsFile() {
+    const backupData = {
 time: this.lastBackupTimes,
 slots: {},
 };
