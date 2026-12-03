@@ -1,12 +1,11 @@
 import { deepmergeAll } from "@/utility/deepmerge";
+// src/core/storage/migrations.js
 
 // WARNING: Don't use state accessors and functions from global scope here, that's not safe in long-term
 // src/core/storage/migrations.js
 export const migrations = {
   // ADD THIS BLOCK (Lines 3-6)
-  firstVersion(player) {
-    // Initializes legacy/fresh saves if version is missing
-  },
+  firstVersion(player) {},
 
   patches: {
     // Keep your existing patches below this line...
