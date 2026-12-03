@@ -755,18 +755,11 @@ window.player = {
         upgrades: false,
         rifts: false,
         galaxies: false
-      },
-      showBought: false,
-    }
-  },
-    
-    },      
-{,
+      },      showBought: false,
+    },
     atomic: {
       quoteBits: 0,
       run: false
-    },
-  showBought: false,
     }
   },
   isGameEnd: false,
