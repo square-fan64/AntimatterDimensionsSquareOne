@@ -458,11 +458,26 @@ export const GameStorage = {
 
       // Post-reality migrations are separated from pre-reality because they need to happen after any dev migrations,
       // which themselves must happen after the deepmerge
-      player = migrations.patchPostReality(player);
+           player = migrations.patchPostReality(player);
+    }
+
+    // Paste the Atomic fallback right here (inside loadPlayerObject):
+    if (!player.celestials) {
+      player.celestials = {};
+    }
+    if (!player.celestials.atomic) {
+      player.celestials.atomic = {
+        quoteBits: 0,
+        run: false
+      };
+    } else {
+      player.celestials.atomic.quoteBits = Number(player.celestials.atomic.quoteBits ?? 0);
+      player.celestials.atomic.run = Boolean(player.celestials.atomic.run);
     }
 
     this.saves[this.currentSlot] = player;
     this.lastUpdateOnLoad = player.lastUpdate;
+
 
     if (DEV) {
       guardFromNaNValues(player);
