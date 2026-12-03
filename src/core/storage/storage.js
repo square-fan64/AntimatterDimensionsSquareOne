@@ -135,18 +135,23 @@ export const GameStorage = {
     this.loadBackupTimes();
     this.backupOfflineSlots();
   },
-  loadSlot(slot) {
-    this.saves[this.currentSlot] = player;
-    this.save(true);
+    loadSlot(slot) {
+    this.saves[this.currentSlot] = GameSaveSerializer.deserialize(
+      GameSaveSerializer.serialize(player)
+    );
     this.currentSlot = slot;
-    this.loadPlayerObject(this.saves[slot] ?? deepmergeAll([{}, Player.defaultStart]));
+    const saveToLoad = this.saves[slot]
+      ? GameSaveSerializer.deserialize(GameSaveSerializer.serialize(this.saves[slot]))
+      : deepmergeAll([{}, Player.defaultStart]);
+    this.loadPlayerObject(saveToLoad);
     this.loadBackupTimes();
     this.backupOfflineSlots();
     this.save(true);
-Tabs.all.find(t => t.config.id === player.options.lastOpenTab)?.show(false);
+    Tabs.all.find(t => t.config.id === player.options.lastOpenTab)?.show(false);
     Modal.hideAll();
     GameUI.notify.info(`Game slot #${slot + 1} loaded`);
   },
+
   import(importText) {
     const newPlayer = GameSaveSerializer.deserialize(importText);
     if (this.checkPlayerObject(newPlayer) !== "") {
@@ -187,10 +192,10 @@ Tabs.all.find(t => t.config.id === player.options.lastOpenTab)?.show(false);
     GameUI.notify.info(`Game slot #${slot + 1} overwritten`);
   },
 
-  checkPlayerObject(save) {
-    if (save === undefined || save === null) return "Save decoding failed (invalid format)";
-    if (save.matter === undefined && save.antimatter === undefined) return "Save does not have antimatter property";
-
+   checkPlayerObject(save) {
+    if (save === undefined || save === null || typeof save !== "object") {
+      return "Save decoding failed (invalid format)";
+    }
     const checkNaN = (obj, path) => {
       let hasNaN = false;
       for (const key in obj) {
@@ -222,19 +227,22 @@ Tabs.all.find(t => t.config.id === player.options.lastOpenTab)?.show(false);
     };
     return checkNaN(save, "player") ? "Save has NaN values" : "";
   },
-
   loadPlayerObject(playerObject) {
     this.saved = 0;
 
-    const checkVersion = migrations.firstVersion(playerObject);
-    player = migrations.patchPreInit(playerObject);
-    player = deepmergeAll([Player.defaultStart, player]);
+    const safeSave = (playerObject && typeof playerObject === "object")
+      ? playerObject
+      : deepmergeAll([{}, Player.defaultStart]);
+
+    const checkVersion = migrations.firstVersion(safeSave);
+    player = migrations.patchPreInit(safeSave);
+    player = deepmergeAll([{}, Player.defaultStart, player]);
     player = migrations.patchPostInit(player, checkVersion);
 
-    if (!player.celestials) {
+    if (!player.celestials || typeof player.celestials !== "object") {
       player.celestials = {};
     }
-    if (!player.celestials.atomic) {
+    if (!player.celestials.atomic || typeof player.celestials.atomic !== "object") {
       player.celestials.atomic = { quoteBits: 0, run: false, unlockBits: 0 };
     } else {
       const parsedQuoteBits = Number(player.celestials.atomic.quoteBits ?? 0);
@@ -242,6 +250,8 @@ Tabs.all.find(t => t.config.id === player.options.lastOpenTab)?.show(false);
       player.celestials.atomic.run = Boolean(player.celestials.atomic.run);
       const parsedUnlockBits = Number(player.celestials.atomic.unlockBits ?? 0);
       player.celestials.atomic.unlockBits = Number.isFinite(parsedUnlockBits) ? parsedUnlockBits : 0;
+    }
+
     }
 
     if (DEV) {
