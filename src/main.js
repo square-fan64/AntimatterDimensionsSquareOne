@@ -5,13 +5,29 @@ import { browserCheck, init } from "./game";
 import { DEV } from "./env";
 import { watchLatestCommit } from "./commit-watcher";
 
+function hideLoading() {
+  const loadingEl = document.getElementById("loading");
+  if (loadingEl) {
+    loadingEl.style.display = "none";
+  }
+}
+
 if (browserCheck()) {
-  Promise.resolve(init()).then(() => {
-    const loadingEl = document.getElementById("loading");
-    if (loadingEl) {
-      loadingEl.style.display = "none";
-    }
-  });
+  Promise.resolve()
+    .then(() => init())
+    .catch(err => {
+      // eslint-disable-next-line no-console
+      console.error("Failed to initialize game:", err);
+    })
+    .finally(() => {
+      hideLoading();
+    });
+} else {
+  hideLoading();
+  const warningEl = document.getElementById("browser-warning");
+  if (warningEl) {
+    warningEl.style.display = "flex";
+  }
 }
 
 if (DEV) watchLatestCommit();
