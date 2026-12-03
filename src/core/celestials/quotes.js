@@ -79,3 +79,8 @@ class QuoteLine {
        ? line
       : () => line.text.replaceAll(replacement*
       : () => line.text.replaceAll(replacementMatch, (_, i) => wordShift.wordCycle(line[i]));
+        const replacementMatch = /\$(\d+)/gu;
+
+    this._line = typeof line === "string"
+      ? line
+      : () => line.text.replaceAll(replacementMatch, (_, i) => wordShift.wordCycle(line[i]));
