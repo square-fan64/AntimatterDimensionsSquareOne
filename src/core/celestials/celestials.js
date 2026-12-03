@@ -18,18 +18,16 @@ export const Celestials = {
   atomic: Atomic
 };
 
-`GameDatabase.celestials.descriptions = [
-      name: "Atomic",
+GameDatabase.celestials.descriptions = [
+  {
+    name: "Atomic",
     effects() {
       return "They can be seen in the challenges tab.";
     },
     description() {
       return "Also known as Atomic's Lab, it's Normal, Infinity, and Eternity Challenges!";
-    },
-
     }
-  }
-];
+  },
   {
     name: "Teresa",
     effects() {
