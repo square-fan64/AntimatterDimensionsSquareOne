@@ -5,7 +5,7 @@ import { pelleQuotes } from "./pelle";
 import { raQuotes } from "./ra";
 import { teresaQuotes } from "./teresa";
 import { vQuotes } from "./v";
-import { atomicQuotes } from "./atomic"
+import { atomicQuotes } from "./atomic";
 
 export const quotes = {
   teresa: teresaQuotes,
