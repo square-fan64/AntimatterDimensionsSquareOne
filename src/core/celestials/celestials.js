@@ -18,15 +18,13 @@ export const Celestials = {
   atomic: Atomic
 };
 
-GameDatabase.celestials.descriptions = [
-  // ... keep existing entries for Teresa, Effarig, The Nameless Ones, V, Ra, and Lai'tela ...
-  {
+`GameDatabase.celestials.descriptions = [
     name: "Atomic",
     effects() {
       return `They can be seen in the challenges tab.`;
     },
     description() {
-      return `A.K.A Atomic's Lab, it's Normal, Infinity, and Eternity Challenges!`;
+      return `Also known as Atomic's Lab, it's Normal, Infinity, and Eternity Challenges!`;
     }
   }
 ];
