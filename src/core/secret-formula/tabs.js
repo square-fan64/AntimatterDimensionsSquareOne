@@ -37,15 +37,16 @@ export const tabs = [
         id: 2,
         hidable: true,
       },
-          {
+        {
         key: "atomic",
         name: "Atomic",
         symbol: "⚛",
         component: "AtomicTab",
-        condition: () => Atomic.isUnlocked,
+        condition: () => typeof Atomic !== "undefined" && Atomic.isUnlocked,
         id: 3,
         hidable: true,
-},
+      },
+
     ]
   },
   {
