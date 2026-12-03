@@ -397,7 +397,8 @@ date: backupData.time[id].date,
 }
 localStorage.setItem(this.backupTimeKey(this.currentSlot), JSON.stringify(this.lastBackupTimes));
 GameUI.notify.info("Backups imported");
-},
-};
+    );
+  },
+
   backupOfflineSlots() {
     const offlineTimeMs = Date.now() - this.lastUpdateOnLoad;
