@@ -760,11 +760,11 @@ window.player = {
     }
   },
     
-+    },
-+    atomic: {
-+      quoteBits: 0,
-+      run: false
-+    }
+    },
+    atomic: {
+      quoteBits: 0,
+      run: false
+    }
    },
   isGameEnd: false,
   tabNotifications: new Set(),
