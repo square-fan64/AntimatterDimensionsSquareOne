@@ -11,25 +11,34 @@ function hideLoading() {
     loadingEl.style.display = "none";
   }
 }
-
-if (browserCheck()) {
-  Promise.resolve()
-    .then(() => init())
-    .then(() => {
-      hideLoading();
-    })
-    .catch(err => {
-      // eslint-disable-next-line no-console
-      console.error("Failed to initialize game:", err);
-      const loadingEl = document.getElementById("loading");
-      if (loadingEl) {
-        loadingEl.textContent = "Failed to initialize game. Check console for details.";
-      }
-    });
-} else {
-  hideLoading();
-  const warningEl = document.getElementById("browser-warning");
-  if (warningEl) {
-    warningEl.style.display = "flex";
+function hideLoading() {
+  const loadingEl = document.getElementById("loading");
+  if (loadingEl) {
+    loadingEl.style.setProperty("display", "none", "important");
   }
 }
+
+try {
+  if (browserCheck()) {
+    Promise.resolve()
+      .then(() => init())
+      .catch(err => {
+        // eslint-disable-next-line no-console
+        console.error("Failed to initialize game:", err);
+      })
+      .finally(() => {
+        hideLoading();
+      });
+  } else {
+    hideLoading();
+    const warningEl = document.getElementById("browser-warning");
+    if (warningEl) {
+      warningEl.style.display = "flex";
+    }
+  }
+} catch (err) {
+  // eslint-disable-next-line no-console
+  console.error("Startup error:", err);
+  hideLoading();
+}
+
