@@ -135,6 +135,21 @@ export const GameStorage = {
     this.loadBackupTimes();
     this.backupOfflineSlots();
   },
+    loadSlot(slot) {
+    this.saves[this.currentSlot] = player;
+    this.save(true);
+    this.currentSlot = slot;
+    this.loadPlayerObject(this.saves[slot] ?? deepmergeAll([{}, Player.defaultStart]));
+    this.loadBackupTimes();
+    this.backupOfflineSlots();
+    this.save(true);
+    tabs.all.find(t => t.id === player.options.lastOpenTab)?.show(false);
+    Modal.hideAll();
+    GameUI.notify.info(`Game slot #${slot + 1} loaded`);
+  },
+
+  import(importText) {
+
   loadSlot(slot) {
     this.saves[this.currentSlot] = player;
     this.save(true);
