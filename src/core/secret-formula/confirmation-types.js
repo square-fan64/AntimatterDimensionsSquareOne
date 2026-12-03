@@ -2,7 +2,7 @@ export const confirmationTypes = [
   {
     name: "Dimension Boost",
     option: "dimensionBoost",
-    isUnlocked: () => PlayerProgress.infinityUnlocked() || player.galaxies > 0 || player.dimensionBoosts > 0,
+    isUnlocked: () => true,
   }, {
     name: "Antimatter Galaxy",
     option: "antimatterGalaxy",
