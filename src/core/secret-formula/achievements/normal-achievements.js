@@ -33,7 +33,7 @@ export const normalAchievements = [
   },
   {
     id: 16,
-    name: "We couldn't afford 9",
+    name: "But we couldn't afford 9!",
     get description() {
       return Enslaved.isRunning
         ? "Buy a 6th Antimatter Dimension (they never amount to anything)"
@@ -43,7 +43,7 @@ export const normalAchievements = [
   },
   {
     id: 17,
-    name: "Not a luck related achievement",
+    name: "Totally NOT a luck related achievement",
     description: "Buy a 7th Antimatter Dimension.",
     checkEvent: GAME_EVENT.ACHIEVEMENT_EVENT_OTHER,
   },
@@ -288,7 +288,7 @@ export const normalAchievements = [
   },
   {
     id: 51,
-    name: "Limit Break",
+    name: "Limit Shatter",
     description: "Break Infinity.",
     checkRequirement: () => player.break,
     checkEvent: [GAME_EVENT.BREAK_INFINITY, GAME_EVENT.REALITY_RESET_AFTER, GAME_EVENT.REALITY_UPGRADE_TEN_BOUGHT],
@@ -1279,7 +1279,7 @@ export const normalAchievements = [
   {
     id: 174,
     name: "Don't you already have two of these?",
-    description: "Get a Singularity.",
+    description: "Get a Singularity. (IT MAY BE THE NEXT LAYER? I DON'T KNOW!)",
     checkRequirement: () => true,
     checkEvent: GAME_EVENT.SINGULARITY_RESET_BEFORE
   },
@@ -1301,7 +1301,7 @@ export const normalAchievements = [
   },
   {
     id: 177,
-    name: "This mile took a celestial",
+    name: "This mile took a TOTAL celestial",
     description: "Complete all Singularity Milestones at least once.",
     checkRequirement: () => SingularityMilestones.all.every(x => x.completions > 0),
     checkEvent: GAME_EVENT.SINGULARITY_RESET_AFTER,
@@ -1318,14 +1318,14 @@ export const normalAchievements = [
   {
     id: 181,
     displayId: 666,
-    name: "Antimatter Dimensions Eternal",
+    name: "Antimatter Dimensions... Eternal.",
     description: "Doom your Reality.",
     checkRequirement: () => Pelle.isDoomed,
     checkEvent: GAME_EVENT.REALITY_RESET_AFTER,
-  },
+  }, 
   {
     id: 182,
-    name: "One more time",
+    name: "One LAST time",
     description: "Permanently gain back all Antimatter Dimension autobuyers.",
     checkRequirement: () => PelleUpgrade.antimatterDimAutobuyers1.canBeApplied &&
       PelleUpgrade.antimatterDimAutobuyers2.canBeApplied,
@@ -1344,7 +1344,7 @@ export const normalAchievements = [
   },
   {
     id: 184,
-    name: "You're out!",
+    name: "You'reeee OUT!",
     description: "Encounter the third Pelle Strike.",
     checkRequirement: () => PelleStrikes.eternity.hasStrike,
     checkEvent: GAME_EVENT.PELLE_STRIKE_UNLOCKED
