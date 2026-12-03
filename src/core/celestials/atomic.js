@@ -1,3 +1,5 @@
+import { Quotes } from "./quotes";
+
 export const Atomic = {
   displayName: "Atomic",
   possessiveName: "Atomic's",
@@ -14,11 +16,6 @@ export const Atomic = {
   get isRunning() {
     return Boolean(player.celestials.atomic?.run);
   },
-};
-import { Quotes } from "./quotes";
 
-export const Atomic = {
-  // existing properties...
   quotes: Quotes.atomic,
-  // existing properties...
 };
