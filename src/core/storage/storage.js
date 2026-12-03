@@ -339,7 +339,6 @@ export const GameStorage = {
     this.lastBackupTimes = times ? JSON.parse(times) : [];
   },
 
-// Lines 341–352 (replace existing backupOfflineSlots)
   backupOfflineSlots(offlineTimeMs = Date.now() - this.lastUpdateOnLoad) {
     const offlineTimeSec = offlineTimeMs / 1000;
     for (const backupInfo of AutoBackupSlots) {
@@ -349,15 +348,16 @@ export const GameStorage = {
       }
     }
   },
+
+  backupOnlineSlots() {
+    for (const backupInfo of AutoBackupSlots) {
       if (backupInfo.type !== BACKUP_SLOT_TYPE.ONLINE) continue;
       const lastBackup = this.lastBackupTimes[backupInfo.id]?.backupTimer ?? 0;
-
-if (player.backupTimer - lastBackup >= backupInfo.interval) {
-this.saveToBackup(backupInfo.id, backupInfo.type);
-}
-}
-},
-exportBackupsAsFile() {
+      if (player.backupTimer - lastBackup >= backupInfo.interval) {
+        this.saveToBackup(backupInfo.id, backupInfo.type);
+      }
+    }
+  },
 const backupData = {
 time: this.lastBackupTimes,
 slots: {},
