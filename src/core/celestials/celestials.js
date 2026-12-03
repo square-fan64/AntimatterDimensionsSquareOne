@@ -5,7 +5,7 @@ import { Pelle } from "./pelle/pelle";
 import { Ra } from "./ra/ra";
 import { Teresa } from "./teresa";
 import { V } from "./V";
-import { Atomic } from "./atomic"; // ...
+import { Atomic } from "./atomic";
 window.Atomic = Atomic;
 
 export const Celestials = {
@@ -17,7 +17,6 @@ export const Celestials = {
   laitela: Laitela,
   pelle: Pelle,
   atomic: Atomic
-
 };
 
 GameDatabase.celestials.descriptions = [
@@ -57,7 +56,7 @@ GameDatabase.celestials.descriptions = [
     name: "V",
     effects() {
       const vEffect = `All Dimension multipliers, Eternity Point gain, Infinity Point gain, and Dilated Time gain\
-      per second are square-rooted. 
+      per second are square-rooted.
       The Replicanti interval is squared.`;
       const vEffectAdditional = `
       The Exponential Glyph Alchemy effect is disabled.`;
@@ -114,5 +113,4 @@ GameDatabase.celestials.descriptions = [
       Doing this ${formatInt(8)} times will also give a ${formatX(8)} to Dark Energy gain.`;
     }
   },
-      showBought: false,
-  
+];
