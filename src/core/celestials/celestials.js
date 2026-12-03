@@ -6,7 +6,6 @@ import { Ra } from "./ra/ra";
 import { Teresa } from "./teresa";
 import { V } from "./V";
 import { Atomic } from "./atomic";
-window.Atomic = Atomic;
 
 export const Celestials = {
   teresa: Teresa,
@@ -20,6 +19,17 @@ export const Celestials = {
 };
 
 GameDatabase.celestials.descriptions = [
+  // ... keep existing entries for Teresa, Effarig, The Nameless Ones, V, Ra, and Lai'tela ...
+  {
+    name: "Atomic",
+    effects() {
+      return `They can be seen in the challenges tab.`;
+    },
+    description() {
+      return `A.K.A Atomic's Lab, it's Normal, Infinity, and Eternity Challenges!`;
+    }
+  }
+];
   {
     name: "Teresa",
     effects() {
