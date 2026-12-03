@@ -11,11 +11,12 @@ import { supportedBrowsers } from "./supported-browsers";
 
 import Payments from "./core/payments";
 
-if (GlobalErrorHandler.handled) {
+if (window.GlobalErrorHandler?.handled) {
   throw new Error("Initialization failed");
 }
-GlobalErrorHandler.cleanStart = true;
-
+if (window.GlobalErrorHandler) {
+  window.GlobalErrorHandler.cleanStart = true;
+}
 export function playerInfinityUpgradesOnReset() {
 
   const infinityUpgrades = new Set(
@@ -1084,7 +1085,7 @@ export function browserCheck() {
 
 export function init() {
   // eslint-disable-next-line no-console
-  console.log("🌌 Antimatter Dimensions: Reality Update 🌌");
+  console.log("🌌 Antimatter Dimensions: R e c e l e s t i a l i z e d 🌌");
   if (DEV) {
     // eslint-disable-next-line no-console
     console.log("👨‍💻 Development Mode 👩‍💻");
@@ -1093,7 +1094,8 @@ export function init() {
   SteamRuntime.initialize();
   Cloud.init();
   GameStorage.load();
-  Tabs.all.find(t => t.config.id === player.options.lastOpenTab).show(true);
+  const initialTab = Tabs.all.find(t => t.config.id === player.options.lastOpenTab) ?? Tabs.all[0];
+  initialTab?.show(true);
   Payments.init();
 }
 
