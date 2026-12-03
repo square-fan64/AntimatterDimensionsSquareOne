@@ -143,7 +143,7 @@ export const GameStorage = {
     this.loadBackupTimes();
     this.backupOfflineSlots();
     this.save(true);
-    tabs.all.find(t => t.id === player.options.lastOpenTab)?.show(false);
+Tabs.all.find(t => t.config.id === player.options.lastOpenTab)?.show(false);
     Modal.hideAll();
     GameUI.notify.info(`Game slot #${slot + 1} loaded`);
   },
@@ -266,8 +266,8 @@ export const GameStorage = {
         tick: 0,
         length: offlineTimeMs,
       };
-      simulateTime(offlineTimeMs / 1000);
-    } else {
+   simulateTime(offlineTimeMs / 1000);
+     } else {
       player.lastUpdate = now;
     }
 
@@ -277,15 +277,12 @@ export const GameStorage = {
     GameUI.update();
     EventHub.dispatch(GAME_EVENT.GAME_LOAD);
   },
-
   create(player) {
     this.loadPlayerObject(player);
     this.save(true);
   },
+    return !this.ignoreSave && !GameEnd.creditsEverClosed && !player.celestials?.pelle?.doomed;
 
-  canSave() {
-    return !this.ignoreSave && !GameEnd.creditsEverClosed && !player.celestials.pelle.doomed;
-  },
 
   save(silent = true, manual = false) {
     if (!this.canSave()) return;
