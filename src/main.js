@@ -15,12 +15,16 @@ function hideLoading() {
 if (browserCheck()) {
   Promise.resolve()
     .then(() => init())
+    .then(() => {
+      hideLoading();
+    })
     .catch(err => {
       // eslint-disable-next-line no-console
       console.error("Failed to initialize game:", err);
-    })
-    .finally(() => {
-      hideLoading();
+      const loadingEl = document.getElementById("loading");
+      if (loadingEl) {
+        loadingEl.textContent = "Failed to initialize game. Check console for details.";
+      }
     });
 } else {
   hideLoading();
@@ -29,5 +33,3 @@ if (browserCheck()) {
     warningEl.style.display = "flex";
   }
 }
-
-if (DEV) watchLatestCommit();
