@@ -686,9 +686,8 @@ window.player = {
       singularities: 0,
       singularityCapIncreases: 0,
       lastCheckedMilestones: 0,
-            milestoneGlow: true,
-    },
-    pelle: {
+      milestoneGlow: true,
+    },    pelle: {
       doomed: false,
       upgrades: new Set(),
       remnants: 0,
@@ -759,7 +758,7 @@ window.player = {
       run: false
     }
   },
-  isGameEnd: false, 
+  isGameEnd: false,
   tabNotifications: new Set(),
   triggeredTabNotificationBits: 0,
   tutorialState: 0,
