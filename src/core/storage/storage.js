@@ -392,10 +392,10 @@ if (save) {
 backupData.slots[id] = save;
 }
 }
-download(
-AD-backups-slot-${this.currentSlot + 1}-${new Date().toGMTString()}.txt,
-GameSaveSerializer.serialize(backupData)
-);
+    download(
+      `AD-backups-slot-${this.currentSlot + 1}-${new Date().toGMTString()}.txt`,
+      GameSaveSerializer.serialize(backupData)
+    );
 },
 importBackupsFromFile(importText) {
 const backupData = GameSaveSerializer.deserialize(importText);
