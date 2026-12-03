@@ -4,14 +4,14 @@ import { deepmergeAll } from "@/utility/deepmerge";
 // WARNING: Don't use state accessors and functions from global scope here, that's not safe in long-term
 // src/core/storage/migrations.js
 export const migrations = {
-  firstVersion(player) {
+  firstVersion(player); {
     return player;
   },
-  patchPreInit(player) {                  // <-- PASTE STARTING ON THIS LINE
+  patchPreInit(player); {                  // <-- PASTE STARTING ON THIS LINE
     player.version = player.version || 1;
   },
   
-  patchPlayer(player) {
+  patchPlayer(player); {
     return player;
   },
 
