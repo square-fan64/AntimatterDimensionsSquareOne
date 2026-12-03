@@ -5,8 +5,7 @@ import { Pelle } from "./pelle/pelle";
 import { Ra } from "./ra/ra";
 import { Teresa } from "./teresa";
 import { V } from "./V";
-import { Atomic } from "./celestials/atomic/atomic";
-// ...
+import { Atomic } from "./atomic"; // ...
 window.Atomic = Atomic;
 
 export const Celestials = {
