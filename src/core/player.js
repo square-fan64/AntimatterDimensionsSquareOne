@@ -686,8 +686,9 @@ window.player = {
       singularities: 0,
       singularityCapIncreases: 0,
       lastCheckedMilestones: 0,
-      milestoneGlow: true,
-     pelle: {
+            milestoneGlow: true,
+    },
+    pelle: {
       doomed: false,
       upgrades: new Set(),
       remnants: 0,
