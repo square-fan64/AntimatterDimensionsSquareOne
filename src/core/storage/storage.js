@@ -115,11 +115,14 @@ export const GameStorage = {
 
   loadRoot(root) {
     if (root === undefined) {
+     // Lines 118–164
+  loadRoot(root) {
+    if (root === undefined) {
       this.currentSlot = 0;
-      this.loadPlayerObject(Player.defaultStart);
+      this.loadPlayerObject(deepmergeAll([{}, Player.defaultStart]));
+      this.loadBackupTimes();
       return;
     }
-
     if (root.saves === undefined) {
       // Migrate old format
       this.currentSlot = 0;
@@ -129,39 +132,25 @@ export const GameStorage = {
       this.save(true);
       return;
     }
-
     this.saves = root.saves;
     this.currentSlot = root.current ?? 0;
-    this.loadPlayerObject(this.saves[this.currentSlot] ?? Player.defaultStart);
+    this.loadPlayerObject(this.saves[this.currentSlot] ?? deepmergeAll([{}, Player.defaultStart]));
     this.loadBackupTimes();
     this.backupOfflineSlots();
   },
-
   loadSlot(slot) {
     this.saves[this.currentSlot] = player;
     this.save(true);
-
     this.currentSlot = slot;
-    this.loadPlayerObject(this.saves[slot] ?? Player.defaultStart);
+    this.loadPlayerObject(this.saves[slot] ?? deepmergeAll([{}, Player.defaultStart]));
     this.loadBackupTimes();
     this.backupOfflineSlots();
     this.save(true);
-    tabs.all.find(t => t.id === player.options.lastOpenTab).show(false);
+    tabs.all.find(t => t.id === player.options.lastOpenTab)?.show(false);
     Modal.hideAll();
     GameUI.notify.info(`Game slot #${slot + 1} loaded`);
   },
 
-  import(saveData) {
-    if (tryImportSecret(saveData) || Theme.tryUnlock(saveData)) {
-      return;
-    }
-    const newPlayer = GameSaveSerializer.deserialize(saveData);
-    if (this.checkPlayerObject(newPlayer) !== "") {
-      Modal.message.show("Could not load the save (format unrecognized or invalid).");
-      return;
-    }
-    this.oldBackupTimer = player.backupTimer;
-    this.saveToBackup(8, BACKUP_SLOT_TYPE.RESERVE);
     newPlayer.reality.glyphs.filter.trash = Math.min(
       newPlayer.reality.glyphs.filter.trash,
       GlyphGenerator.maxRarity
@@ -184,8 +173,10 @@ export const GameStorage = {
     reader.readAsText(file);
   },
 
+// Lines 195–199
   overwriteSlot(slot) {
-    this.saves[slot] = this.saves[this.currentSlot];
+    const serialized = GameSaveSerializer.serialize(this.saves[this.currentSlot]);
+    this.saves[slot] = GameSaveSerializer.deserialize(serialized);
     this.save(true);
     GameUI.notify.info(`Game slot #${slot + 1} overwritten`);
   },
@@ -342,18 +333,16 @@ export const GameStorage = {
     this.lastBackupTimes = times ? JSON.parse(times) : [];
   },
 
-  backupOfflineSlots(offlineTimeMs) {
+// Lines 341–352 (replace existing backupOfflineSlots)
+  backupOfflineSlots(offlineTimeMs = Date.now() - this.lastUpdateOnLoad) {
     const offlineTimeSec = offlineTimeMs / 1000;
     for (const backupInfo of AutoBackupSlots) {
       if (backupInfo.type !== BACKUP_SLOT_TYPE.OFFLINE) continue;
       if (offlineTimeSec >= backupInfo.interval) {
         this.saveToBackup(backupInfo.id, backupInfo.type);
-      }    }
+      }
+    }
   },
-
-  backupOnlineSlots(diff) {
-    player.backupTimer += diff;
-    for (const backupInfo of AutoBackupSlots) {
       if (backupInfo.type !== BACKUP_SLOT_TYPE.ONLINE) continue;
       const lastBackup = this.lastBackupTimes[backupInfo.id]?.backupTimer ?? 0;
 
@@ -398,6 +387,3 @@ date: backupData.time[id].date,
     localStorage.setItem(this.backupTimeKey(this.currentSlot), JSON.stringify(this.lastBackupTimes));
     GameUI.notify.info("Backups imported");
   },
-
-  backupOfflineSlots() {
-    const offlineTimeMs = Date.now() - this.lastUpdateOnLoad;
