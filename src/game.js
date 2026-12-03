@@ -1057,7 +1057,6 @@ window.onload = function() {
   }, 500);
   if (!supportedBrowser) {
     GameIntervals.stop();
-    document.getElementById("loading").style.display = "none";
     document.getElementById("browser-warning").style.display = "flex";
   }
 };
