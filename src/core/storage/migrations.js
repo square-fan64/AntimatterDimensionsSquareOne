@@ -4,7 +4,6 @@ import { deepmergeAll } from "@/utility/deepmerge";
 // WARNING: Don't use state accessors and functions from global scope here, that's not safe in long-term
 // src/core/storage/migrations.js
 export const migrations = {
-export const migrations = {
   firstVersion(player) {
     return player;
   },
