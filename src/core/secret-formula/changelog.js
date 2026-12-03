@@ -12,6 +12,7 @@ export const changelog = [
     date: [2026, 12, 3],
     name: "The Fixing",
     info: `
+  I had a LOT of time doing this 😭
   <br>
   <br>
   <b>Fixed Things:</b><br>
