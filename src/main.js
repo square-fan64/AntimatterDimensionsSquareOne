@@ -8,12 +8,6 @@ import { watchLatestCommit } from "./commit-watcher";
 function hideLoading() {
   const loadingEl = document.getElementById("loading");
   if (loadingEl) {
-    loadingEl.style.display = "none";
-  }
-}
-function hideLoading() {
-  const loadingEl = document.getElementById("loading");
-  if (loadingEl) {
     loadingEl.style.setProperty("display", "none", "important");
   }
 }
@@ -42,3 +36,4 @@ try {
   hideLoading();
 }
 
+if (DEV) watchLatestCommit();
