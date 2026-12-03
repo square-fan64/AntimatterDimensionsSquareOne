@@ -280,9 +280,10 @@ Tabs.all.find(t => t.config.id === player.options.lastOpenTab)?.show(false);
   create(player) {
     this.loadPlayerObject(player);
     this.save(true);
+    canSave() {
   },
-    return !this.ignoreSave && !GameEnd.creditsEverClosed && !player.celestials?.pelle?.doomed;
-
+  return !this.ignoreSave && !GameEnd.creditsEverClosed && !player.celestials?.pelle?.doomed;
+},
 
   save(silent = true, manual = false) {
     if (!this.canSave()) return;
