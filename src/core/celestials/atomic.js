@@ -4,8 +4,7 @@ export const Atomic = {
   symbol: "⚛",
 
   get isUnlocked() {
-    // Replace with your unlock condition
-    return true;
+    return Currency.antimatter.gte(1e10);
   },
 
   initializeRun() {
