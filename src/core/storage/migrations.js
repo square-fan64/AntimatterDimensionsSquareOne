@@ -6,7 +6,7 @@ import { deepmergeAll } from "@/utility/deepmerge";
 export const migrations = {
 export const migrations = {
   firstVersion(player) {
-    player.version = 1;
+    return player;
   },
   patchPreInit(player) {                  // <-- PASTE STARTING ON THIS LINE
     player.version = player.version || 1;
