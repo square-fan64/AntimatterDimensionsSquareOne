@@ -250,7 +250,7 @@ export const GameStorage = {
       player.celestials.atomic.run = Boolean(player.celestials.atomic.run);
       const parsedUnlockBits = Number(player.celestials.atomic.unlockBits ?? 0);
       player.celestials.atomic.unlockBits = Number.isFinite(parsedUnlockBits) ? parsedUnlockBits : 0;
-    },
+    }
 
     
 
