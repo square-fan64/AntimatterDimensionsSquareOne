@@ -341,15 +341,16 @@ export const GameStorage = {
     const times = localStorage.getItem(this.backupTimeKey(this.currentSlot));
     this.lastBackupTimes = times ? JSON.parse(times) : [];
   },
-const offlineTimeSec = offlineTimeMs / 1000;
-for (const backupInfo of AutoBackupSlots) {
-if (backupInfo.type !== BACKUP_SLOT_TYPE.OFFLINE) continue;
-if (offlineTimeSec >= backupInfo.interval) {
-this.saveToBackup(backupInfo.id, backupInfo.type);
-}
-}
-},
-backupOnlineSlots(diff) {
+
+  backupOfflineSlots(offlineTimeMs) {
+    const offlineTimeSec = offlineTimeMs / 1000;
+    for (const backupInfo of AutoBackupSlots) {
+      if (backupInfo.type !== BACKUP_SLOT_TYPE.OFFLINE) continue;
+      if (offlineTimeSec >= backupInfo.interval) {
+        this.saveToBackup(backupInfo.id, backupInfo.type);
+      }
+    }
+  },
 player.backupTimer += diff;
 for (const backupInfo of AutoBackupSlots) {
 if (backupInfo.type !== BACKUP_SLOT_TYPE.ONLINE) continue;
