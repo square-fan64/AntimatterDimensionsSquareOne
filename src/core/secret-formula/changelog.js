@@ -8,6 +8,21 @@ export const changelog = [
    *  @property {function: @return String} info  Text body of information for the entry.
    * }
    */
+     {
+    date: [2026, 12, 3],
+    name: "The Fixing",
+    info: `
+  <br>
+  <br>
+  <b>Fixed Things:</b><br>
+  <ul>
+  <li>Fixed Atomic and Dimensions tab showing blank</li>
+  <li>Added Atomic's Quote button AT LAST!</li>
+  <li>I've moved Atomic to the Dimensions tab, since it suits where her lab will be.</li>
+  </ul>
+  <br>
+    `
+  },
    {
     date: [2026, 12, 2],
     name: "The Atomic Update",
