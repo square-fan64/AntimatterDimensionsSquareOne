@@ -20,6 +20,20 @@
   <link rel="stylesheet" type="text/css" href="stylesheets/time-studies.css">
   <link rel="stylesheet" type="text/css" href="stylesheets/tooltips.css">
   <link rel="stylesheet" type="text/css" href="stylesheets/vis-network.css">
+  <script>
+  window.addEventListener("error", function (e) {
+    document.body.innerHTML =
+      "<pre style='color:red;background:#111;padding:20px;white-space:pre-wrap;'>" +
+      "Error: " + e.message + "\nFile: " + e.filename + ":" + e.lineno +
+      "</pre>";
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    document.body.innerHTML =
+      "<pre style='color:red;background:#111;padding:20px;white-space:pre-wrap;'>" +
+      "Promise Error: " + (e.reason && e.reason.stack ? e.reason.stack : e.reason) +
+      "</pre>";
+  });
+</script>
 </head>
 <body>
   <div id="browser-warning">
