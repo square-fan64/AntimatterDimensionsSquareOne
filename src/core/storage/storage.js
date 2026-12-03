@@ -146,15 +146,16 @@ export const GameStorage = {
     this.saves[this.currentSlot] = player;
     this.save(true);
     this.currentSlot = slot;
-    this.loadPlayerObject(this.saves[slot] ?? deepmergeAll([{}, Player.defaultStart]));
-    this.loadBackupTimes();
-    this.backupOfflineSlots();
-    this.save(true);
-    tabs.all.find(t => t.id === player.options.lastOpenTab)?.show(false);
-    Modal.hideAll();
-    GameUI.notify.info(`Game slot #${slot + 1} loaded`);
-  },
-
+      import(importText) {
+    if (GameEnd.creditsEverClosed) return;
+    const newPlayer = GameSaveSerializer.deserialize(importText);
+    if (this.checkPlayerObject(newPlayer) !== "") {
+      Modal.message.show("Could not import the save (format unrecognized or invalid).");
+      return;
+    }
+    this.oldBackupTimer = player.backupTimer;
+    // We want to preserve the current Glyph filter settings, as they are not part of the save
+    // and might otherwise be overwritten with defaults.
     newPlayer.reality.glyphs.filter.trash = Math.min(
       newPlayer.reality.glyphs.filter.trash,
       GlyphGenerator.maxRarity
@@ -176,6 +177,7 @@ export const GameStorage = {
     };
     reader.readAsText(file);
   },
+
 
 // Lines 195–199
   overwriteSlot(slot) {
