@@ -410,3 +410,19 @@ localStorage.setItem(this.backupTimeKey(this.currentSlot), JSON.stringify(this.l
 GameUI.notify.info("Backups imported");
 },
 };
+  load() {
+    try {
+      const save = localStorage.getItem(this.localStorageKey);
+      const root = GameSaveSerializer.deserialize(save);
+
+      this.loadRoot(root);
+      Achievements.checkForSync();
+    } catch (e) {
+      // If a corrupted save crashes boot, fall back to a clean save instead of hanging forever
+      // eslint-disable-next-line no-console
+      console.error("Save load failed, falling back to defaultStart:", e);
+      this.currentSlot = 0;
+      this.loadPlayerObject(Player.defaultStart);
+      Achievements.checkForSync();
+    }
+  },
