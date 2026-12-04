@@ -449,14 +449,17 @@ export const migrations = {
     player.bestEternity = player.bestEternity === 9999999999
       ? 999999999999
       : player.bestEternity * 100;
-    for (let i = 0; i < 10; i++) {
-      player.lastTenEternities[i][0] *= 100;
-      player.lastTenRuns[i][0] *= 100;
-      // Nowadays this would be player.lastTenEternities[i][3] *= 100;
-      // However, this migration is done so early that it was player.lastTenEternities[i][2]
-      // (but late enough that player.lastTenEternities[i][2] is defined).
-      player.lastTenEternities[i][2] *= 100;
-      player.lastTenRuns[i][2] *= 100;
+    if (player.lastTenEternities) {
+      for (let i = 0; i < player.lastTenEternities.length; i++) {
+        player.lastTenEternities[i][0] *= 100;
+        player.lastTenEternities[i][2] *= 100;
+      }
+    }
+    if (player.lastTenRuns) {
+      for (let i = 0; i < player.lastTenRuns.length; i++) {
+        player.lastTenRuns[i][0] *= 100;
+        player.lastTenRuns[i][2] *= 100;
+      }
     }
 
     if (player.challengeTimes) {
