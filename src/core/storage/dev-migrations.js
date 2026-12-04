@@ -37,11 +37,14 @@ export const devMigrations = {
     },
 
     player => {
+      if (!player.reality) player.reality = {};
       player.reality.rebuyables = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-      for (let i = 1; i < 6; i++) {
-        if (player.reality.upg.includes(i)) {
-          player.reality.rebuyables[i] = 1;
-          player.reality.upg.splice(player.reality.upg.indexOf(i), 1);
+      if (Array.isArray(player.reality.upg)) {
+        for (let i = 1; i < 6; i++) {
+          if (player.reality.upg.includes(i)) {
+            player.reality.rebuyables[i] = 1;
+            player.reality.upg.splice(player.reality.upg.indexOf(i), 1);
+          }
         }
       }
     },
@@ -62,7 +65,7 @@ export const devMigrations = {
       player.reality.pp = 0;
     },
     player => {
-      player.reality.pp = player.realities;
+      player.reality.pp = player.realities || 0;
     },
     player => {
       // Give starting perk
@@ -73,28 +76,34 @@ export const devMigrations = {
     },
     player => {
       // Var for s45
+      if (!player.secretUnlocks) player.secretUnlocks = {};
       player.secretUnlocks.dragging = 0;
     },
     player => {
-      for (let i = 0; i < player.reality.glyphs.active.length; i++) {
-        const glyph = player.reality.glyphs.active[i];
-        if (glyph.effects.autochall !== undefined) {
-          delete glyph.effects.autochall;
-          glyph.effects.buy10 = 1 + Math.pow(glyph.level * glyph.strength, 0.8) / 10;
+      if (Array.isArray(player.reality?.glyphs?.active)) {
+        for (let i = 0; i < player.reality.glyphs.active.length; i++) {
+          const glyph = player.reality.glyphs.active[i];
+          if (glyph?.effects?.autochall !== undefined) {
+            delete glyph.effects.autochall;
+            glyph.effects.buy10 = 1 + Math.pow(glyph.level * glyph.strength, 0.8) / 10;
+          }
         }
       }
-
-      for (let i = 0; i < player.reality.glyphs.inventory.length; i++) {
-        const glyph = player.reality.glyphs.inventory[i];
-        if (glyph.effects.autochall !== undefined) {
-          delete glyph.effects.autochall;
-          glyph.effects.buy10 = 1 + Math.pow(glyph.level * glyph.strength, 0.8) / 10;
+      if (Array.isArray(player.reality?.glyphs?.inventory)) {
+        for (let i = 0; i < player.reality.glyphs.inventory.length; i++) {
+          const glyph = player.reality.glyphs.inventory[i];
+          if (glyph?.effects?.autochall !== undefined) {
+            delete glyph.effects.autochall;
+            glyph.effects.buy10 = 1 + Math.pow(glyph.level * glyph.strength, 0.8) / 10;
+          }
         }
       }
     },
     player => {
+      if (!Array.isArray(player.reality.upgReqs)) player.reality.upgReqs = [];
       player.reality.upgReqs.push(false, false, false, false, false);
     },
+
     player => {
       player.reality.realityMachines = new Decimal(player.reality.realityMachines);
     },
