@@ -8,27 +8,34 @@ function arrayToBits(array) {
 
 // WARNING: Don't use state accessors and functions from global scope here, that's not safe in long-term
 export const devMigrations = {
-  patches: [
+   patches: [
     player => {
       migrations.normalizeTimespans(player);
       player.bestReality = player.bestReality === 9999999999
         ? 999999999999
         : player.bestReality * 100;
-      for (let i = 0; i < 10; i++) {
-        player.lastTenRealities[i][0] *= 100;
+      if (Array.isArray(player.lastTenRealities)) {
+        for (let i = 0; i < 10; i++) {
+          if (Array.isArray(player.lastTenRealities[i])) {
+            player.lastTenRealities[i][0] *= 100;
+          }
+        }
       }
     },
- player => {
-  if (!player.reality) player.reality = {};
-  if (!player.reality.glyphs) player.reality.glyphs = {};
-  player.reality.glyphs.last = "";
-},
     player => {
+      if (!player.reality) player.reality = {};
+      if (!player.reality.glyphs) player.reality.glyphs = {};
+      player.reality.glyphs.last = "";
+    },
+    player => {
+      if (!player.secretUnlocks) player.secretUnlocks = {};
       player.secretUnlocks.themes = [];
     },
     player => {
+      if (!player.wormhole) player.wormhole = { power: 0 };
       player.wormhole.power *= 36;
     },
+
     player => {
       player.reality.rebuyables = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
       for (let i = 1; i < 6; i++) {
