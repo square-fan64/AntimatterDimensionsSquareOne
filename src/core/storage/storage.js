@@ -97,19 +97,17 @@ export const GameStorage = {
       : `dimensionTestSave-backup-time-${slot}`;
   },
 
-  load() {
+   load() {
     try {
       const save = localStorage.getItem(this.localStorageKey);
       const root = GameSaveSerializer.deserialize(save);
 
       this.loadRoot(root);
-      Achievements.checkForSync();
     } catch (e) {
       // eslint-disable-next-line no-console
       console.error("Save load failed, falling back to defaultStart:", e);
       this.currentSlot = 0;
       this.loadPlayerObject(deepmergeAll([{}, Player.defaultStart]));
-      Achievements.checkForSync();
     }
   },
 
