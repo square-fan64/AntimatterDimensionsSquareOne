@@ -139,7 +139,7 @@ export const Achievements = {
   },
 
   autoAchieveUpdate(diff) {
-    if (!PlayerProgress.realityUnlocked()) return;
+    if (!PlayerProgress.realityUnlocked() || !player.reality) return;
     if (!player.reality.autoAchieve || RealityUpgrade(8).isLockingMechanics) {
       player.reality.achTimer = Math.clampMax(player.reality.achTimer + diff, this.period);
       return;
@@ -158,7 +158,7 @@ export const Achievements = {
   },
 
   get timeToNextAutoAchieve() {
-    if (!PlayerProgress.realityUnlocked()) return 0;
+    if (!PlayerProgress.realityUnlocked() || !player.reality) return 0;
     if (GameCache.achievementPeriod.value === 0) return 0;
     if (Achievements.preReality.countWhere(a => !a.isUnlocked) === 0) return 0;
     return this.period - player.reality.achTimer;
@@ -177,11 +177,17 @@ export const Achievements = {
     return Achievements._power.value;
   },
 
+  checkForSync() {
+    this.updateSteamStatus();
+  },
+
   updateSteamStatus() {
     for (const achievement of Achievements.all.filter(x => x.isUnlocked)) {
       SteamRuntime.activateAchievement(achievement.id);
     }
   }
+};
+
 };
 
 EventHub.logic.on(GAME_EVENT.PERK_BOUGHT, () => {
