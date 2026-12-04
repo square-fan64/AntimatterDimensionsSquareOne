@@ -1,0 +1,1 @@
+{"sha":"b17571bb2682e6e2cbc2a08f3e09560dea64fda2","message":"Refactor load function to eliminate duplicate sync calls\n\nRemoved redundant calls to Achievements.checkForSync() during load.","author":"square-fan64"}
