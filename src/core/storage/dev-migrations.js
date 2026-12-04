@@ -1545,16 +1545,22 @@ export const devMigrations = {
     }
   ],
 
-  patch(player) {
+   patch(player) {
+    if (!player.options) player.options = {};
     player.options.testVersion = player.options.testVersion || 0;
     for (let version = player.options.testVersion; version < this.patches.length; version++) {
       const patch = this.patches[version];
-      patch(player);
+      try {
+        patch(player);
+      } catch (e) {
+        console.warn(`Skipped devMigration patch #${version}:`, e);
+      }
     }
     this.setLatestTestVersion(player);
   },
 
   setLatestTestVersion(player) {
+    if (!player.options) player.options = {};
     player.options.testVersion = this.patches.length;
   }
 };
