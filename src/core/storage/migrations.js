@@ -7,7 +7,7 @@ export const migrations = {
   firstVersion(player) {
     return player;
   },
-  patchPreInit(player); {                  // <-- PASTE STARTING ON THIS LINE
+    patchPreInit(player){ {                  // <-- PASTE STARTING ON THIS LINE
     player.version = player.version || 1;
   },
   
