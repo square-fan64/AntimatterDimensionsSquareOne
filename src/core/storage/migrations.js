@@ -5,12 +5,16 @@ import { deepmergeAll } from "@/utility/deepmerge";
 // src/core/storage/migrations.js
 export const migrations = {
   firstVersion(player) {
-    return player;
+    return player.version ?? 1;
   },
 
   patchPreInit(player) {
     player.version = player.version || 1;
     return player;
+  },
+
+  patchPostInit(player) {
+    return this.patchPostReality(player);
   },
 
   firstRealityMigration: 13,
