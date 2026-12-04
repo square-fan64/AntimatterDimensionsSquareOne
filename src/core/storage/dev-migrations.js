@@ -18,9 +18,11 @@ export const devMigrations = {
         player.lastTenRealities[i][0] *= 100;
       }
     },
-    player => {
-      player.reality.glyphs.last = "";
-    },
+ player => {
+  if (!player.reality) player.reality = {};
+  if (!player.reality.glyphs) player.reality.glyphs = {};
+  player.reality.glyphs.last = "";
+},
     player => {
       player.secretUnlocks.themes = [];
     },
