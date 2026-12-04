@@ -10,18 +10,7 @@ export const migrations = {
 
   patchPreInit(player) {
     player.version = player.version || 1;
-  },
-
-  prePatch(player) {
-    // Existing prePatch code...
-  },
-
-  postPatch(player) {
-    // Existing postPatch code...
-  },
-
-  patchPlayer(player) {
-    // Existing patchPlayer code...
+    return player;
   },
 
   firstRealityMigration: 13,
