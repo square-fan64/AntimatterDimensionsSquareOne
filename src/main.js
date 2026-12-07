@@ -6,10 +6,17 @@ import { DEV } from "./env";
 import { watchLatestCommit } from "./commit-watcher";
 
 function showErrorOnScreen(label, err) {
-  const box = document.createElement("div");
-  box.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#900;color:#fff;padding:16px;font-family:monospace;white-space:pre-wrap;";
-  box.textContent = `${label}: ${err && err.stack ? err.stack : err}`;
-  document.body.appendChild(box);
+  const render = () => {
+    const box = document.createElement("div");
+    box.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#900;color:#fff;padding:16px;font-family:monospace;white-space:pre-wrap;";
+    box.textContent = `${label}: ${err && err.stack ? err.stack : err}`;
+    (document.body || document.documentElement).appendChild(box);
+  };
+  if (document.body) {
+    render();
+  } else {
+    window.addEventListener("DOMContentLoaded", render, { once: true });
+  }
 }
 
 window.addEventListener("error", e => showErrorOnScreen("Window Error", e.error || e.message));
@@ -30,10 +37,13 @@ try {
   if (browserCheck()) {
     Promise.resolve()
       .then(() => init())
-      .catch(err => showErrorOnScreen("Init Error", err))
-      .finally(() => {
+      .then(() => {
         clearTimeout(stallTimer);
         hideLoading();
+      })
+      .catch(err => {
+        clearTimeout(stallTimer);
+        showErrorOnScreen("Init Error", err);
       });
   } else {
     clearTimeout(stallTimer);
@@ -46,7 +56,6 @@ try {
 } catch (err) {
   clearTimeout(stallTimer);
   showErrorOnScreen("Startup Error", err);
-  hideLoading();
 }
 
 if (DEV) watchLatestCommit();
