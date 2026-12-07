@@ -753,15 +753,14 @@ window.player = {
       },
       showBought: false,
     },
-    atomic: {
+    :     atomic: {
       unlockBits: 0,
       quoteBits: 0,
       run: false,
-      // If your Atomic celestial code tracks completed challenges separately from
-      // player.challenge, initialize them with valid types here, e.g.:
-      // completedBits: 0,
-      // challengeRecords: Array.repeat(Number.MAX_VALUE, 12),
+      completedBits: 0,
+      challengeRecords: Array.repeat(Number.MAX_VALUE, 12),
     }
+
   },
   isGameEnd: false,
   tabNotifications: new Set(),
